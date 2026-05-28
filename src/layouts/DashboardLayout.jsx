@@ -59,11 +59,13 @@ const DashboardLayout = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100">
+    // CHANGED: Replaced min-h-screen with h-screen overflow-hidden to lock viewport height */
+    <div className="h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100">
       <div className="mx-auto flex max-w-[1600px]">
         <aside
-          className={[
-            "sticky top-0 hidden h-screen shrink-0 border-r border-slate-200/70 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 lg:flex",
+        // CHANGED: Added overflow-y-auto to allow the sidebar items to scroll if needed */
+         className={[
+            "sticky top-0 hidden h-screen shrink-0 overflow-y-auto border-r border-slate-200/70 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 lg:flex",
             collapsed ? "w-[88px]" : "w-[300px]",
           ].join(" ")}
         >
@@ -161,8 +163,8 @@ const DashboardLayout = () => {
             </div>
           </div>
         </aside>
-
-        <main className="min-w-0 flex-1">
+          {/*CHANGED: Added h-screen and overflow-y-auto so the main layout tracks content scroll dynamically */}
+        <main className="h-screen min-w-0 flex-1 overflow-y-auto">
           <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/70 px-4 py-4 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 lg:px-8">
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
